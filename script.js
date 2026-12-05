@@ -1,0 +1,10 @@
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+menuButton.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }));
+const sections = document.querySelectorAll('main section[id],#inicio');
+const links = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)); }), { rootMargin: '-35% 0px -55% 0px' });
+sections.forEach(section => observer.observe(section));
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('cv-button').addEventListener('click', event => { event.preventDefault(); alert('Adicione seu currículo em PDF e atualize o link deste botão no index.html.'); });
